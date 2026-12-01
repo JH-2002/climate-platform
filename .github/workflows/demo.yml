@@ -78,7 +78,7 @@ jobs:
       # mantém o que já foi coletado.
       - name: Recuperar o banco da execução anterior
         id: db-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/demo-db.dump
           key: demo-db-${{ github.run_id }}
@@ -104,7 +104,7 @@ jobs:
             > "$RUNNER_TEMP/demo-db.dump"
           ls -lh "$RUNNER_TEMP/demo-db.dump"
       - name: Salvar no cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/demo-db.dump
           key: demo-db-${{ github.run_id }}
@@ -173,7 +173,7 @@ jobs:
           tail -n 80 /tmp/celery.log || true
           tail -n 40 /tmp/next.log || true
       - name: Enviar o site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: frontend/out
 
@@ -191,4 +191,4 @@ jobs:
     steps:
       - name: Publicar
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
